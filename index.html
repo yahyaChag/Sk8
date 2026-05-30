@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Ease of Access - Marseille</title>
     
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" integrity="sha512-Zcn6lsH/QIA38jOW3aJrvqOtv68A1s85EyrYJq9I8B8U+g3Fk3B02iGZ/Zf2hXvV1V6K6z+2M1Y2M6+J9z1Bw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
     
     <style>
         :root {
@@ -26,11 +26,11 @@
         html, body {
             height: 100%;
             width: 100%;
-            overflow: hidden; /* Prevent pull-to-refresh on mobile */
+            overflow: hidden;
             background-color: #e5e5ea;
         }
 
-        /* Map Container - Updated for bulletproof full-screen rendering */
+        /* Map Container */
         #map {
             position: absolute;
             top: 0;
@@ -74,10 +74,9 @@
             gap: 15px;
             max-height: 60vh;
             overflow-y: auto;
-            -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+            -webkit-overflow-scrolling: touch;
         }
 
-        /* Drag Handle */
         .drag-handle {
             width: 40px;
             height: 5px;
@@ -115,7 +114,7 @@
             border: 2px solid transparent;
             transition: all 0.2s ease;
             cursor: pointer;
-            user-select: none; /* Prevents text highlighting when tapping rapidly */
+            user-select: none;
         }
 
         .layer-item.active {
@@ -153,7 +152,6 @@
             margin-top: 2px;
         }
 
-        /* Custom Checkbox */
         .checkbox {
             width: 24px;
             height: 24px;
@@ -177,7 +175,6 @@
             font-weight: bold;
         }
         
-        /* Hide scrollbar for webkit */
         .bottom-sheet::-webkit-scrollbar {
             display: none;
         }
@@ -256,12 +253,11 @@
         </div>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha512-BwHqxM709P4eeEqyEOWnC86lKq2YF9eOOSZq745IhxZ5q96IqK+J+z1rM3DqK7iH4N1L8kQ2zX6wA3w5R0hHw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
     
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js" integrity="sha512-KhKK/08/kZqL5S0s15p/23X89Wn60k7w8/Q+F908+v5eZt99Y0m+45UaI5K/E6V8yW+A9w+I+6rK+r5w== " crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
 
     <script>
-        // Ensure scripts have loaded before executing
         document.addEventListener("DOMContentLoaded", function() {
             
             // Initialize Map centered on Marseille
@@ -270,13 +266,13 @@
                 zoomControl: false // Hide default zoom for cleaner mobile UI
             }).setView(marseilleCoords, 13);
 
-            // Add base OpenStreetMap tiles (muted style for better heatmap visibility)
+            // Add base OpenStreetMap tiles
             L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
                 attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
                 maxZoom: 19
             }).addTo(map);
 
-            // Helper function to generate mock heatmap data around Marseille
+            // Helper function to generate mock heatmap data
             function generateMockData(count, centerLat, centerLng, spread) {
                 const data = [];
                 for (let i = 0; i < count; i++) {
@@ -288,7 +284,7 @@
                 return data;
             }
 
-            // Define specific gradients for different data types
+            // Gradients
             const gradients = {
                 physical: { 0.4: 'yellow', 0.6: 'orange', 1.0: 'red' }, 
                 transport: { 0.4: 'cyan', 0.6: 'blue', 1.0: 'darkblue' }, 
@@ -296,7 +292,7 @@
                 population: { 0.4: 'pink', 0.6: 'purple', 1.0: 'indigo' } 
             };
 
-            // Initialize empty layer objects attached to the global window so toggleLayer can reach them
+            // Expose layers globally
             window.layers = {
                 physical: L.heatLayer(generateMockData(400, 43.296, 5.370, 0.08), { radius: 25, blur: 15, gradient: gradients.physical }),
                 transport: L.heatLayer(generateMockData(300, 43.300, 5.380, 0.09), { radius: 20, blur: 15, gradient: gradients.transport }),
@@ -305,7 +301,7 @@
                 landmarks: L.layerGroup()
             };
 
-            // Add mock landmarks (Repérages) to the landmarks layer
+            // Add mock landmarks
             const poi = [
                 { name: "Vieux-Port de Marseille", coords: [43.2954, 5.3744] },
                 { name: "Notre-Dame de la Garde", coords: [43.2839, 5.3713] },
@@ -320,19 +316,16 @@
             // Add landmarks by default
             window.layers.landmarks.addTo(map);
 
-            // Expose the map object globally for the toggle function
+            // Expose map globally
             window.myMap = map;
         });
 
         // Global Toggle Function
         function toggleLayer(layerName, element) {
-            // Check if map and layers are fully loaded
             if (!window.myMap || !window.layers) return;
 
-            // Toggle UI state
             element.classList.toggle('active');
 
-            // Toggle Map Layer
             if (element.classList.contains('active')) {
                 window.layers[layerName].addTo(window.myMap);
             } else {
