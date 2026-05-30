@@ -11,9 +11,8 @@
         :root {
             --bg-color: #ffffff;
             --text-main: #1a1a1a;
-            --text-muted: #666666;
-            --border-radius: 24px;
             --primary: #007AFF;
+            --danger: #FF3B30;
         }
 
         * {
@@ -27,7 +26,7 @@
             height: 100%;
             width: 100%;
             overflow: hidden;
-            background-color: #e5e5ea;
+            background-color: #f2f2f7;
         }
 
         /* Map Container */
@@ -40,287 +39,194 @@
             z-index: 0;
         }
 
-        /* Top Search Bar */
-        .top-bar {
+        /* Floating Search Bar */
+        .search-bar {
             position: absolute;
-            top: 50px;
+            top: env(safe-area-inset-top, 20px);
             left: 20px;
             right: 20px;
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
-            padding: 15px 20px;
+            padding: 16px 20px;
             border-radius: 100px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
             z-index: 1000;
             display: flex;
             align-items: center;
             font-size: 16px;
-            color: var(--text-muted);
+            color: #666;
+            font-weight: 500;
         }
 
-        /* Bottom Sheet UI */
-        .bottom-sheet {
+        /* Compact Bottom Filter Bar */
+        .filter-bar {
             position: absolute;
-            bottom: 0;
+            bottom: env(safe-area-inset-bottom, 20px);
             left: 0;
             right: 0;
-            background: var(--bg-color);
             z-index: 1000;
-            border-radius: var(--border-radius) var(--border-radius) 0 0;
-            padding: 15px 20px 30px 20px;
-            box-shadow: 0 -4px 25px rgba(0,0,0,0.15);
             display: flex;
-            flex-direction: column;
-            gap: 15px;
-            max-height: 60vh;
-            overflow-y: auto;
+            gap: 12px;
+            padding: 0 20px 20px 20px;
+            overflow-x: auto;
             -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; /* Firefox */
         }
 
-        .drag-handle {
-            width: 40px;
-            height: 5px;
-            background: #d1d1d6;
-            border-radius: 5px;
-            margin: 0 auto 10px auto;
+        .filter-bar::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
         }
 
-        .sheet-header h2 {
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 5px;
-        }
-
-        .sheet-header p {
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        /* Layer Toggles */
-        .layer-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .layer-item {
+        /* Filter Chips */
+        .filter-chip {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 20px;
+            border-radius: 100px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            padding: 16px;
-            background: #f2f2f7;
-            border-radius: 16px;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            white-space: nowrap;
             border: 2px solid transparent;
-            transition: all 0.2s ease;
             cursor: pointer;
+            transition: all 0.2s ease;
             user-select: none;
         }
 
-        .layer-item.active {
-            background: #e5f0ff;
-            border-color: var(--primary);
-        }
-
-        .layer-info {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .layer-icon {
-            font-size: 24px;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-
-        .layer-text h3 {
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--text-main);
-        }
-
-        .layer-text p {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        .checkbox {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            border: 2px solid #c7c7cc;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s ease;
-        }
-
-        .layer-item.active .checkbox {
+        .filter-chip.active {
             background: var(--primary);
-            border-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 122, 255, 0.4);
         }
 
-        .layer-item.active .checkbox::after {
-            content: "✓";
-            color: white;
-            font-size: 14px;
-            font-weight: bold;
+        /* Custom Map Icons (Stairs, Danger, etc.) */
+        .map-icon {
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            border: 2px solid white;
         }
         
-        .bottom-sheet::-webkit-scrollbar {
-            display: none;
-        }
+        .map-icon.danger { border-color: var(--danger); background: #fff0f0; }
+        .map-icon.stairs { border-color: #FF9500; }
+        .map-icon.transit { border-color: var(--primary); color: var(--primary); }
     </style>
 </head>
 <body>
 
     <div id="map"></div>
 
-    <div class="top-bar">
-        🔍 Search locations in Marseille...
+    <div class="search-bar">
+        🔍 Search places in Marseille...
     </div>
 
-    <div class="bottom-sheet">
-        <div class="drag-handle"></div>
-        <div class="sheet-header">
-            <h2>Map Layers</h2>
-            <p>Customize your navigation experience</p>
+    <div class="filter-bar">
+        <div class="filter-chip active" onclick="toggleLayer('physical', this)">
+            ♿ Hazards & Stairs
         </div>
-
-        <div class="layer-list">
-            <div class="layer-item" onclick="toggleLayer('physical', this)">
-                <div class="layer-info">
-                    <div class="layer-icon">♿</div>
-                    <div class="layer-text">
-                        <h3>Physical Access</h3>
-                        <p>Stairs, steep heights, rest benches</p>
-                    </div>
-                </div>
-                <div class="checkbox"></div>
-            </div>
-
-            <div class="layer-item" onclick="toggleLayer('transport', this)">
-                <div class="layer-info">
-                    <div class="layer-icon">🚊</div>
-                    <div class="layer-text">
-                        <h3>Public Transport</h3>
-                        <p>Commute time & ticketing prices</p>
-                    </div>
-                </div>
-                <div class="checkbox"></div>
-            </div>
-
-            <div class="layer-item" onclick="toggleLayer('economic', this)">
-                <div class="layer-info">
-                    <div class="layer-icon">💶</div>
-                    <div class="layer-text">
-                        <h3>Economic Heatmap</h3>
-                        <p>Pricing for dining & entertainment</p>
-                    </div>
-                </div>
-                <div class="checkbox"></div>
-            </div>
-
-            <div class="layer-item" onclick="toggleLayer('population', this)">
-                <div class="layer-info">
-                    <div class="layer-icon">👥</div>
-                    <div class="layer-text">
-                        <h3>Demographics</h3>
-                        <p>Population density & wealth distribution</p>
-                    </div>
-                </div>
-                <div class="checkbox"></div>
-            </div>
-
-            <div class="layer-item active" onclick="toggleLayer('landmarks', this)">
-                <div class="layer-info">
-                    <div class="layer-icon">📍</div>
-                    <div class="layer-text">
-                        <h3>Repérages & Streets</h3>
-                        <p>Important landmarks and major streets</p>
-                    </div>
-                </div>
-                <div class="checkbox"></div>
-            </div>
+        <div class="filter-chip" onclick="toggleLayer('transport', this)">
+            🚊 Public Transport
+        </div>
+        <div class="filter-chip" onclick="toggleLayer('economic', this)">
+            💶 Economic Heat
+        </div>
+        <div class="filter-chip" onclick="toggleLayer('population', this)">
+            👥 Social Status
         </div>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
-    
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
 
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             
-            // Initialize Map centered on Marseille
+            // Initialize Map
             const marseilleCoords = [43.2965, 5.3698];
-            const map = L.map('map', {
-                zoomControl: false // Hide default zoom for cleaner mobile UI
-            }).setView(marseilleCoords, 13);
+            const map = L.map('map', { zoomControl: false }).setView(marseilleCoords, 14);
 
-            // Add base OpenStreetMap tiles
             L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-                attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+                attribution: '&copy; CARTO',
                 maxZoom: 19
             }).addTo(map);
 
-            // Helper function to generate mock heatmap data
-            function generateMockData(count, centerLat, centerLng, spread) {
+            // 1. Setup Custom DivIcons for Map Markers
+            const iconDanger = L.divIcon({ className: 'map-icon danger', html: '⚠️', iconSize: [32, 32] });
+            const iconStairs = L.divIcon({ className: 'map-icon stairs', html: '🪜', iconSize: [32, 32] });
+            const iconTransit = L.divIcon({ className: 'map-icon transit', html: '🚇', iconSize: [32, 32] });
+
+            // 2. Generate Mock Data Functions
+            function generateHeatData(count, centerLat, centerLng, spread) {
                 const data = [];
                 for (let i = 0; i < count; i++) {
-                    const lat = centerLat + (Math.random() - 0.5) * spread;
-                    const lng = centerLng + (Math.random() - 0.5) * spread;
-                    const intensity = Math.random();
-                    data.push([lat, lng, intensity]);
+                    data.push([
+                        centerLat + (Math.random() - 0.5) * spread,
+                        centerLng + (Math.random() - 0.5) * spread,
+                        Math.random()
+                    ]);
                 }
                 return data;
             }
 
-            // Gradients
-            const gradients = {
-                physical: { 0.4: 'yellow', 0.6: 'orange', 1.0: 'red' }, 
-                transport: { 0.4: 'cyan', 0.6: 'blue', 1.0: 'darkblue' }, 
-                economic: { 0.4: 'lightgreen', 0.6: 'green', 1.0: 'darkgreen' },
-                population: { 0.4: 'pink', 0.6: 'purple', 1.0: 'indigo' } 
-            };
+            function generateMarkers(count, centerLat, centerLng, spread, iconType, popupText) {
+                const layerGroup = L.layerGroup();
+                for (let i = 0; i < count; i++) {
+                    const lat = centerLat + (Math.random() - 0.5) * spread;
+                    const lng = centerLng + (Math.random() - 0.5) * spread;
+                    L.marker([lat, lng], { icon: iconType })
+                     .bindPopup(`<b>${popupText}</b><br>Details available here.`)
+                     .addTo(layerGroup);
+                }
+                return layerGroup;
+            }
 
-            // Expose layers globally
-            window.layers = {
-                physical: L.heatLayer(generateMockData(400, 43.296, 5.370, 0.08), { radius: 25, blur: 15, gradient: gradients.physical }),
-                transport: L.heatLayer(generateMockData(300, 43.300, 5.380, 0.09), { radius: 20, blur: 15, gradient: gradients.transport }),
-                economic: L.heatLayer(generateMockData(250, 43.295, 5.365, 0.05), { radius: 30, blur: 20, gradient: gradients.economic }),
-                population: L.heatLayer(generateMockData(500, 43.290, 5.390, 0.1), { radius: 35, blur: 25, gradient: gradients.population }),
-                landmarks: L.layerGroup()
-            };
+            // 3. Initialize Map Layers
+            
+            // Physical Layer: Now uses specific icons instead of a heatmap
+            const physicalLayer = L.layerGroup();
+            generateMarkers(12, 43.296, 5.370, 0.04, iconDanger, "Danger Zone").addTo(physicalLayer);
+            generateMarkers(18, 43.294, 5.372, 0.04, iconStairs, "Steep Stairs / No Ramp").addTo(physicalLayer);
 
-            // Add mock landmarks
-            const poi = [
-                { name: "Vieux-Port de Marseille", coords: [43.2954, 5.3744] },
-                { name: "Notre-Dame de la Garde", coords: [43.2839, 5.3713] },
-                { name: "Gare de Marseille-Saint-Charles", coords: [43.3028, 5.3804] },
-                { name: "Le Panier", coords: [43.2985, 5.3683] }
-            ];
+            // Transport Layer: Icons + A mock polyline route
+            const transportLayer = L.layerGroup();
+            generateMarkers(8, 43.298, 5.375, 0.05, iconTransit, "Metro Station<br>Price: €1.70").addTo(transportLayer);
+            const mockRoute = L.polyline([
+                [43.3028, 5.3804], [43.2985, 5.3750], [43.2930, 5.3710], [43.2839, 5.3713]
+            ], { color: '#007AFF', weight: 6, opacity: 0.7 }).addTo(transportLayer);
 
-            poi.forEach(p => {
-                L.marker(p.coords).bindPopup(`<b>${p.name}</b><br>Repérage / Landmark`).addTo(window.layers.landmarks);
+            // Economic Layer: Green Heatmap
+            const economicLayer = L.heatLayer(generateHeatData(300, 43.295, 5.365, 0.06), { 
+                radius: 35, blur: 20, gradient: { 0.4: 'lightgreen', 0.8: 'green', 1.0: 'darkgreen' } 
             });
 
-            // Add landmarks by default
-            window.layers.landmarks.addTo(map);
+            // Population/Social Status Layer: Purple Heatmap
+            const populationLayer = L.heatLayer(generateHeatData(400, 43.290, 5.380, 0.08), { 
+                radius: 40, blur: 25, gradient: { 0.4: 'pink', 0.7: 'purple', 1.0: 'indigo' } 
+            });
 
-            // Expose map globally
+            // Store layers globally
+            window.layers = {
+                physical: physicalLayer,
+                transport: transportLayer,
+                economic: economicLayer,
+                population: populationLayer
+            };
+
+            // Add the physical layer by default (since its chip is 'active')
+            window.layers.physical.addTo(map);
+
             window.myMap = map;
         });
 
-        // Global Toggle Function
+        // Toggle Function
         function toggleLayer(layerName, element) {
             if (!window.myMap || !window.layers) return;
 
